@@ -85,6 +85,10 @@ body{
   position:absolute;inset:0;z-index:2;
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transition:transform .15s ease-out;
+  -webkit-mask-image:linear-gradient(#000,#000),radial-gradient(circle closest-side at 50% 50%,#000 79%,transparent 79.6%);
+  -webkit-mask-size:100% 50%,100% 100%;-webkit-mask-position:top,center;-webkit-mask-repeat:no-repeat;
+  mask-image:linear-gradient(#000,#000),radial-gradient(circle closest-side at 50% 50%,#000 79%,transparent 79.6%);
+  mask-size:100% 50%,100% 100%;mask-position:top,center;mask-repeat:no-repeat;
 }
 .float{position:absolute;inset:0;animation:float 4.2s ease-in-out infinite;transform-origin:50% 90%}
 .avatar{
@@ -261,14 +265,6 @@ body{
 .frame .edge.h::after{top:-1px;width:36px;height:4px;animation:slideh 3.6s ease-in-out infinite alternate}
 .frame .edge.v::after{left:-1px;height:36px;width:4px;animation:slidev 3.6s ease-in-out infinite alternate}
 .frame .edge.b::after,.frame .edge.r::after{animation-direction:alternate-reverse}
-.frame .gem{
-  position:absolute;width:9px;height:9px;background:var(--violet-hi);transform:translate(-50%,-50%) rotate(45deg);
-  box-shadow:0 0 10px var(--violet),0 0 18px var(--violet);animation:gem 2.4s ease-in-out infinite;
-}
-.frame .gem.t{top:10px;left:50%}
-.frame .gem.b{bottom:10px;left:50%;transform:translate(-50%,50%) rotate(45deg);animation-delay:.6s}
-.frame .gem.l{left:10px;top:50%;animation-delay:1.2s}
-.frame .gem.r{right:10px;left:auto;top:50%;transform:translate(50%,-50%) rotate(45deg);animation-delay:1.8s}
 
 /* entrance */
 body:not(.ready) .rise{opacity:0}
@@ -282,8 +278,15 @@ body.ready .rise{animation:rise .85s cubic-bezier(.2,.8,.2,1) backwards;animatio
 }
 .loader.done{opacity:0;transform:scale(1.06);visibility:hidden;pointer-events:none}
 .ld-crown{position:relative;width:150px;height:150px;display:grid;place-items:center}
-.ld-crown img{display:none;width:76%;height:76%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 0 14px var(--violet));animation:bob 2s ease-in-out infinite}
-.ld-crown.has img{display:block}
+.ld-av{
+  display:none;position:absolute;inset:0;z-index:1;place-items:center;
+  -webkit-mask-image:linear-gradient(#000,#000),radial-gradient(circle closest-side at 50% 50%,#000 78%,transparent 78.6%);
+  -webkit-mask-size:100% 50%,100% 100%;-webkit-mask-position:top,center;-webkit-mask-repeat:no-repeat;
+  mask-image:linear-gradient(#000,#000),radial-gradient(circle closest-side at 50% 50%,#000 78%,transparent 78.6%);
+  mask-size:100% 50%,100% 100%;mask-position:top,center;mask-repeat:no-repeat;
+}
+.ld-av img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 12px var(--violet))}
+.ld-crown.has .ld-av{display:grid}
 .ld-crown.has svg{display:none}
 .ld-crown svg{width:62px;height:50px;filter:drop-shadow(0 0 12px var(--violet));animation:bob 2s ease-in-out infinite}
 .ld-crown::before,.ld-crown::after{content:"";position:absolute;inset:0;border-radius:50%}
@@ -310,7 +313,6 @@ body.ready .rise{animation:rise .85s cubic-bezier(.2,.8,.2,1) backwards;animatio
 @keyframes cpulse{0%,100%{opacity:.6}50%{opacity:1}}
 @keyframes slideh{from{left:0}to{left:calc(100% - 36px)}}
 @keyframes slidev{from{top:0}to{top:calc(100% - 36px)}}
-@keyframes gem{0%,100%{scale:1;opacity:.65}50%{scale:1.5;opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes wave{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-9px);opacity:1}}
 .aurora{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -380,7 +382,7 @@ body.ready .rise{animation:rise .85s cubic-bezier(.2,.8,.2,1) backwards;animatio
 </svg>
 
 <div class="loader" id="loader" role="status" aria-label="Loading">
-  <div class="ld-crown" id="ldCrown"><svg viewBox="0 0 100 80"><use href="#crown"/></svg><img id="ldAvatar" alt="" draggable="false"></div>
+  <div class="ld-crown" id="ldCrown"><svg viewBox="0 0 100 80"><use href="#crown"/></svg><div class="ld-av"><img id="ldAvatar" alt="" draggable="false"></div></div>
   <div class="ld-title" id="ldTitle" aria-hidden="true"></div>
   <div class="ld-bar"><i id="ldBar"></i></div>
   <div class="ld-pct" id="ldPct">0%</div>
@@ -391,7 +393,6 @@ body.ready .rise{animation:rise .85s cubic-bezier(.2,.8,.2,1) backwards;animatio
   <div class="frame" aria-hidden="true">
     <i class="edge h t"></i><i class="edge h b"></i><i class="edge v l"></i><i class="edge v r"></i>
     <i class="c tl"></i><i class="c tr"></i><i class="c br"></i><i class="c bl"></i>
-    <i class="gem t"></i><i class="gem b"></i><i class="gem l"></i><i class="gem r"></i>
   </div>
   <div class="bg" id="bg"></div>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
