@@ -48,7 +48,7 @@ body{
 .slashes{margin-left:auto;display:flex;gap:5px}
 .slashes i{width:10px;height:22px;background:var(--violet-hi);transform:skew(-25deg);opacity:.85;border-radius:2px}
 
-.hero{display:grid;grid-template-columns:minmax(150px,42%) 1fr;gap:16px;align-items:center;margin-top:30px}
+.hero{display:grid;grid-template-columns:minmax(150px,42%) 1fr;gap:16px;align-items:center;margin-top:46px;position:relative;z-index:2}
 
 .avatar-wrap{position:relative;aspect-ratio:1;width:100%;perspective:700px}
 
@@ -82,15 +82,15 @@ body{
   animation:rise linear infinite;
 }
 .tilt{
-  position:absolute;inset:0;z-index:2;
+  position:absolute;inset:-25% -8% 0 -8%;z-index:2;pointer-events:none;
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transition:transform .15s ease-out;
   -webkit-mask-image:linear-gradient(#000,#000),radial-gradient(circle closest-side at 50% 50%,#000 79%,transparent 79.6%);
-  -webkit-mask-size:100% 50%,100% 100%;-webkit-mask-position:top,center;-webkit-mask-repeat:no-repeat;
+  -webkit-mask-size:100% 60%,86.2% 80%;-webkit-mask-position:top,50% 100%;-webkit-mask-repeat:no-repeat;
   mask-image:linear-gradient(#000,#000),radial-gradient(circle closest-side at 50% 50%,#000 79%,transparent 79.6%);
-  mask-size:100% 50%,100% 100%;mask-position:top,center;mask-repeat:no-repeat;
+  mask-size:100% 60%,86.2% 80%;mask-position:top,50% 100%;mask-repeat:no-repeat;
 }
-.float{position:absolute;inset:0;animation:float 4.2s ease-in-out infinite;transform-origin:50% 90%}
+.float{position:absolute;inset:20% 6.9% 0 6.9%;animation:float 4.2s ease-in-out infinite;transform-origin:50% 90%}
 .avatar{
   display:block;width:100%;height:100%;border-radius:0;border:0;object-fit:contain;
   opacity:0;transition:opacity .7s ease;-webkit-user-drag:none;user-select:none;
@@ -586,18 +586,27 @@ loadFirst([CONFIG.background,"Background.png","background.jpg","Background.jpg",
   }
 })();
 
-/* พิมพ์ข้อความ bio ทีละตัวอักษรหลังหน้าโหลดจบ */
+/* พิมพ์ข้อความ bio ทีละตัวอักษร พอพิมพ์จบรอ 1 นาทีแล้วลบและพิมพ์ใหม่วนไปเรื่อยๆ */
 (function(){
-  const el=$("bio"), text=CONFIG.bio;
+  const el=$("bio"), text=CONFIG.bio, REPEAT_MS=60000;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
   el.textContent="";
+  async function loop(){
+    await wait(900);
+    while(true){
+      el.classList.add("typing");
+      for(let i=1;i<=text.length;i++){ el.textContent=text.slice(0,i); await wait(55); }
+      await wait(1800);
+      el.classList.remove("typing");
+      await wait(REPEAT_MS);
+      el.classList.add("typing");
+      for(let i=text.length-1;i>=0;i--){ el.textContent=text.slice(0,i); await wait(25); }
+      await wait(400);
+    }
+  }
   document.addEventListener("sitready",()=>{
     if(matchMedia("(prefers-reduced-motion:reduce)").matches){ el.textContent=text; return; }
-    el.classList.add("typing");
-    let i=0;
-    setTimeout(function step(){
-      el.textContent=text.slice(0,++i);
-      if(i<text.length) setTimeout(step,55); else setTimeout(()=>el.classList.remove("typing"),1800);
-    },900);
+    loop();
   },{once:true});
 })();
 
