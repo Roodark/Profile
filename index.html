@@ -609,7 +609,7 @@ loadFirst([CONFIG.background,"Background.png","background.jpg","Background.jpg",
 
 /* พิมพ์ข้อความ bio ทีละตัวอักษร พอพิมพ์จบรอ 10 วินาทีแล้วลบและพิมพ์ใหม่วนไปเรื่อยๆ */
 (function(){
-  const el=$("bio"), text=CONFIG.bio, REPEAT_MS=10000;
+  const el=$("bio"), text=CONFIG.bio, REPEAT_MS=5000;
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   el.textContent="";
   async function loop(){
