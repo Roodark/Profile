@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DarkPHANTOM | Profile Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06020f; --panel:#0c0618; --violet:#8b2fff; --violet-hi:#b36bff; --lilac:#e3ccff;
+  --text:#f6f0ff; --muted:#b9a6d6; --online:#22e55a;
+  --glow:0 0 18px rgba(139,47,255,.55), inset 0 0 14px rgba(139,47,255,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"Kanit","Noto Sans Thai",system-ui,sans-serif;
+  display:flex; justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+}
+.poster{
+  position:relative; width:100%; max-width:560px; overflow:hidden; isolation:isolate;
+  border-radius:22px; border:1px solid rgba(179,107,255,.35);
+  background:var(--bg); box-shadow:0 0 60px rgba(120,40,255,.35);
+  padding:18px 16px 26px;
+}
+/* background image + purple wash */
+.bg{position:absolute;inset:0;z-index:-2;background:#12062a center top/cover no-repeat}
+.poster::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(120% 40% at 70% 0%,rgba(139,47,255,.30),transparent 70%),
+    linear-gradient(180deg,rgba(6,2,15,.35) 0%,rgba(6,2,15,.82) 38%,rgba(6,2,15,.94) 100%);
+}
+/* header */
+.top{
+  display:flex;align-items:center;gap:12px;padding:8px 14px;
+  border:1px solid rgba(179,107,255,.4);border-radius:14px;
+  background:linear-gradient(90deg,rgba(139,47,255,.25),rgba(12,6,24,.7));
+  box-shadow:var(--glow);
+}
+.top svg{width:44px;height:36px;flex:none}
+.top h1{
+  font-style:italic;font-weight:800;font-size:clamp(22px,6vw,30px);letter-spacing:.2px;
+  background:linear-gradient(90deg,#fff 40%,var(--violet-hi));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.slashes{margin-left:auto;display:flex;gap:5px}
+.slashes i{width:10px;height:22px;background:var(--violet-hi);transform:skew(-25deg);opacity:.85;border-radius:2px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(150px,42%) 1fr;gap:16px;align-items:center;margin-top:30px}
+.avatar-wrap{position:relative;aspect-ratio:1;width:100%}
+.avatar-wrap .crown{position:absolute;left:50%;top:-26px;width:46%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 0 8px var(--violet))}
+.ring{
+  position:absolute;inset:0;border-radius:50%;padding:5px;
+  background:conic-gradient(from 200deg,var(--violet),#e9d4ff,var(--violet),#5a12c4,var(--violet));
+  box-shadow:0 0 28px rgba(139,47,255,.8),0 0 60px rgba(139,47,255,.35);
+}
+.avatar{width:100%;height:100%;border-radius:50%;background:#12062a center/cover no-repeat;border:4px solid #0a0414}
+.badge{
+  position:absolute;right:-2px;bottom:4px;width:30%;aspect-ratio:1;border-radius:50%;
+  background:#0a0414;border:2px solid var(--violet);display:grid;place-items:center;box-shadow:var(--glow)
+}
+.badge svg{width:62%}
+.name{font-weight:700;font-size:clamp(26px,7.4vw,40px);line-height:1.1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.name b{font-weight:700;color:var(--violet-hi);text-shadow:0 0 14px rgba(139,47,255,.8)}
+.verified{width:.9em;height:.9em;flex:none;filter:drop-shadow(0 0 6px var(--violet))}
+.handle{color:var(--muted);font-size:clamp(16px,4.4vw,20px);margin-top:2px}
+.bio{margin-top:14px;font-size:clamp(15px,4.2vw,19px);line-height:1.45;color:var(--lilac);padding-left:4px}
+.bio svg{display:inline-block;width:30px;height:24px;vertical-align:-4px;margin-left:4px}
+.status{
+  margin-top:14px;display:inline-flex;align-items:center;gap:10px;padding:7px 22px 7px 12px;
+  border-radius:999px;border:1px solid rgba(179,107,255,.55);background:rgba(10,4,20,.8);font-weight:500
+}
+.status .dot{width:16px;height:16px;border-radius:50%;background:var(--online);box-shadow:0 0 10px var(--online)}
+.status.offline .dot{background:#6b6280;box-shadow:none}
+/* accounts */
+.accounts{
+  margin-top:34px;padding:16px;border-radius:18px;border:1px solid rgba(179,107,255,.5);
+  background:linear-gradient(180deg,rgba(139,47,255,.16),rgba(8,3,16,.86));box-shadow:var(--glow)
+}
+.accounts h2{display:flex;align-items:center;gap:12px;font-size:clamp(20px,5.4vw,26px);font-weight:700;margin-bottom:14px;color:#efe2ff}
+.accounts h2 svg{width:34px;height:34px;color:var(--violet-hi)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+  display:flex;align-items:center;gap:12px;padding:12px;min-height:76px;text-decoration:none;color:inherit;cursor:pointer;
+  border-radius:16px;border:1px solid rgba(179,107,255,.55);background:rgba(10,4,22,.85);
+  box-shadow:inset 0 0 14px rgba(139,47,255,.22);transition:transform .18s,box-shadow .18s,border-color .18s;
+  font:inherit;text-align:left;width:100%
+}
+.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--violet-hi);box-shadow:0 0 22px rgba(139,47,255,.7),inset 0 0 16px rgba(139,47,255,.35);outline:none}
+.card .ico{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.card .ico svg{width:100%;height:100%}
+.card .txt{min-width:0;flex:1}
+.card .txt strong{display:block;font-size:17px;font-weight:700}
+.card .txt span{display:block;color:var(--muted);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .chev{width:18px;height:18px;color:var(--violet-hi);flex:none}
+.foot{display:flex;justify-content:center;margin-top:22px}
+.foot svg{width:84px;filter:drop-shadow(0 0 10px var(--violet))}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;pointer-events:none;
+  background:#1a0a35;border:1px solid var(--violet-hi);padding:10px 18px;border-radius:999px;transition:.25s;z-index:10
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:420px){
+  .hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .avatar-wrap{max-width:220px}
+  .name{justify-content:center}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- reusable symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1deff"/><stop offset=".55" stop-color="#b36bff"/><stop offset="1" stop-color="#6a1fd6"/>
+    </linearGradient>
+    <symbol id="crown" viewBox="0 0 100 80">
+      <path d="M8 62 L4 22 L28 40 L50 6 L72 40 L96 22 L92 62 Z" fill="url(#gold)" stroke="#f3e6ff" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="8" y="66" width="84" height="10" rx="3" fill="url(#gold)" stroke="#f3e6ff" stroke-width="2"/>
+      <circle cx="50" cy="40" r="4" fill="#2a0a5e"/><circle cx="28" cy="50" r="3" fill="#2a0a5e"/><circle cx="72" cy="50" r="3" fill="#2a0a5e"/>
+    </symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<main class="poster">
+  <div class="bg" id="bg"></div>
+
+  <header class="top">
+    <svg><use href="#crown"/></svg>
+    <h1 id="pageTitle">Profile Showcase</h1>
+    <div class="slashes" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+
+  <section class="hero">
+    <div class="avatar-wrap">
+      <svg class="crown" viewBox="0 0 100 80"><use href="#crown"/></svg>
+      <div class="ring"><div class="avatar" id="avatar" role="img" aria-label="Avatar"></div></div>
+      <div class="badge"><svg viewBox="0 0 100 80"><use href="#crown"/></svg></div>
+    </div>
+    <div>
+      <div class="name">
+        <span id="nameA"></span><b id="nameB"></b>
+        <svg class="verified" id="verified" viewBox="0 0 24 24"><path d="M12 1l3 2.2 3.7-.2 1.2 3.5 3.1 2-1 3.6 1 3.6-3.1 2-1.2 3.5-3.7-.2L12 23l-3-2.2-3.7.2-1.2-3.5-3.1-2 1-3.6-1-3.6 3.1-2 1.2-3.5 3.7.2z" fill="#8b2fff"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="handle" id="handle"></p>
+      <p class="bio">“ <span id="bio"></span> ”<svg viewBox="0 0 100 80"><use href="#crown"/></svg></p>
+      <div class="status" id="status"><span class="dot"></span><span id="statusText"></span></div>
+    </div>
+  </section>
+
+  <section class="accounts">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+      <span id="accTitle"></span>
+    </h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <div class="foot"><svg viewBox="0 0 100 80"><use href="#crown"/></svg></div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ แก้ข้อมูลตรงนี้ที่เดียว ============ */
+const CONFIG = {
+  title: "Profile Showcase",
+  nameLight: "Dark",
+  nameAccent: "PHANTOM",
+  handle: "@DarkPHANTOM",
+  bio: "โปรจริง ไม่ต้องอวด แค่เล่นให้เทพพอ",
+  verified: true,
+  online: true,                       // true = ออนไลน์, false = ออฟไลน์
+  avatar: "avatar.png",               // ชื่อไฟล์รูปโปรไฟล์ในรีโป
+  background: "background.png",       // ชื่อไฟล์รูปพื้นหลังในรีโป
+  accountsTitle: "บัญชีต่างๆ",
+  accounts: [
+    { type: "roblox",  name: "Roblox",  user: "DarkPHANTOM",     url: "https://www.roblox.com/" },        // ใส่ลิงก์โปรไฟล์ Roblox ของคุณ
+    { type: "youtube", name: "YouTube", user: "DarkPHANTOM",     url: "https://www.youtube.com/@DarkPHANTOM" },
+    { type: "tiktok",  name: "TikTok",  user: "@darkphantom",    url: "https://www.tiktok.com/@darkphantom" },
+    { type: "discord", name: "Discord", user: "DarkPHANTOM#0001", url: "", copy: "DarkPHANTOM#0001" }  // ไม่มีลิงก์ = กดแล้วคัดลอกชื่อ
+  ]
+};
+/* ================================================= */
+
+const ICONS = {
+  roblox:`<svg viewBox="0 0 48 48"><g transform="rotate(-15 24 24)"><rect x="6" y="6" width="36" height="36" rx="4" fill="#f4eefc"/><rect x="19" y="19" width="10" height="10" fill="#0b0615"/></g></svg>`,
+  youtube:`<svg viewBox="0 0 48 48"><rect x="2" y="9" width="44" height="30" rx="9" fill="#ff1a1a"/><path d="M19 16.5v15l13-7.5z" fill="#fff"/></svg>`,
+  tiktok:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#000"/><path d="M26 12v17.5a5.5 5.5 0 1 1-5.5-5.5" fill="none" stroke="#25f4ee" stroke-width="4.5" stroke-linecap="round" transform="translate(-1.5 1)"/><path d="M26 12c.5 4.5 3.5 7 8 7.5" fill="none" stroke="#25f4ee" stroke-width="4.5" stroke-linecap="round" transform="translate(-1.5 1)"/><path d="M26 12v17.5a5.5 5.5 0 1 1-5.5-5.5" fill="none" stroke="#fe2c55" stroke-width="4.5" stroke-linecap="round" transform="translate(1.5 -1)"/><path d="M26 12c.5 4.5 3.5 7 8 7.5" fill="none" stroke="#fe2c55" stroke-width="4.5" stroke-linecap="round" transform="translate(1.5 -1)"/><path d="M26 12v17.5a5.5 5.5 0 1 1-5.5-5.5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M26 12c.5 4.5 3.5 7 8 7.5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+  discord:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#5865f2"/><path d="M10 31c0-8 3-14 6-15.5 2-1 4.5-1.5 8-1.5s6 .5 8 1.5c3 1.5 6 7.5 6 15.5-2.5 3-5.5 4-8 4l-2-3c-2 .6-6 .6-8 0l-2 3c-2.500 0-5.500-1-8-4z" fill="#fff"/><ellipse cx="18.500" cy="26" rx="3.200" ry="3.600" fill="#5865f2"/><ellipse cx="29.500" cy="26" rx="3.200" ry="3.600" fill="#5865f2"/></svg>`
+};
+
+const $ = id => document.getElementById(id);
+const toast = msg => { const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("show"),1800); };
+
+document.title = `${CONFIG.nameLight}${CONFIG.nameAccent} | ${CONFIG.title}`;
+$("pageTitle").textContent = CONFIG.title;
+$("nameA").textContent = CONFIG.nameLight;
+$("nameB").textContent = CONFIG.nameAccent;
+$("handle").textContent = CONFIG.handle;
+$("bio").textContent = CONFIG.bio;
+$("accTitle").textContent = CONFIG.accountsTitle;
+if(!CONFIG.verified) $("verified").remove();
+$("status").classList.toggle("offline", !CONFIG.online);
+$("statusText").textContent = CONFIG.online ? "ออนไลน์" : "ออฟไลน์";
+
+// images: set only if the file loads, otherwise keep the purple fallback
+function setImg(el, src){ const i=new Image(); i.onload=()=>el.style.backgroundImage=`url("${src}")`; i.src=src; }
+setImg($("bg"), CONFIG.background);
+setImg($("avatar"), CONFIG.avatar);
+
+const grid = $("grid");
+CONFIG.accounts.forEach(a=>{
+  const hasLink = !!a.url;
+  const el = document.createElement(hasLink ? "a" : "button");
+  el.className = "card";
+  if(hasLink){ el.href=a.url; el.target="_blank"; el.rel="noopener noreferrer"; }
+  else { el.type="button"; el.addEventListener("click", async()=>{
+    try{ await navigator.clipboard.writeText(a.copy||a.user); toast(`คัดลอก ${a.copy||a.user} แล้ว`);}catch{ toast(a.copy||a.user); }
+  }); }
+  el.setAttribute("aria-label", `${a.name} ${a.user}`);
+  el.innerHTML = `<span class="ico">${ICONS[a.type]||""}</span>
+    <span class="txt"><strong></strong><span></span></span>
+    <svg class="chev"><use href="#chev"/></svg>`;
+  el.querySelector("strong").textContent = a.name;
+  el.querySelector(".txt span").textContent = a.user;
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>
