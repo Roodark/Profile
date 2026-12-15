@@ -45,14 +45,6 @@ h2{font-size:22px;margin-bottom:14px}
 .copy{width:100%;text-align:left;background:transparent;color:var(--text);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
 .copy:hover,.copy:focus-visible{border-color:var(--accent)}
 .copy span:last-child{color:var(--accent)}
-.accounts{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
-.acc{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none;text-align:left}
-.acc:hover,.acc:focus-visible{border-color:var(--violet);outline:none}
-.ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:20px}
-.acc div{min-width:0}
-.acc b{display:block}
-.acc small{color:var(--muted);overflow-wrap:anywhere}
-.go{margin-left:auto;color:var(--accent);font-weight:600;font-size:14px}
 footer{margin-top:48px;color:var(--muted);font-size:13px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);padding:8px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.show{opacity:1}
@@ -72,10 +64,6 @@ footer{margin-top:48px;color:var(--muted);font-size:13px}
     <h2>เกมที่เล่น</h2>
     <div class="games" id="games"></div>
   </section>
-  <section>
-    <h2>ช่องทางติดต่อ</h2>
-    <div class="accounts" id="accounts"></div>
-  </section>
   <footer id="footer"></footer>
 </main>
 <div id="toast" role="status" aria-live="polite">คัดลอกแล้ว</div>
@@ -87,13 +75,10 @@ const CONFIG = {
   tagline: "นักเล่นเกม",
   bio: "I'm Content Creator and Developer",
   avatarImage: "https://roodark.github.io/Profile/A0063D6C-D34B-4F1F-BF73-13EABD4328D3.png",
-  backgroundImage: "",   // ใส่ลิงก์รูปพื้นหลัง (https://...) หรือเว้นว่างเพื่อใช้สีพื้นเรียบ
+  backgroundImage: "",
   games: [
     { name: "Roblox",    note: "", label: "XeRo2", id: "@GodZolo03" },
     { name: "Free Fire", note: "", label: "IGN",   id: "3235205311" }
-  ],
-  accounts: [
-    { platform: "YouTube", icon: "▶️", handle: "ช่อง YourChannel", url: "https://youtube.com/@yourchannel" }
   ],
   footer: "@ScriptElite Hub"
 };
@@ -106,7 +91,6 @@ function el(tag, props, children){
   (children || []).forEach(c => e.append(c));
   return e;
 }
-function safeUrl(u){ return /^https?:\/\//i.test(u) ? u : "#"; }
 
 document.title = CONFIG.name;
 $("name").textContent = CONFIG.name;
@@ -151,14 +135,6 @@ CONFIG.games.forEach(g => {
   if (g.note) kids.push(el("p", { className: "note", textContent: g.note }));
   kids.push(btn);
   $("games").append(el("div", { className: "game" }, kids));
-});
-
-CONFIG.accounts.forEach(a => {
-  $("accounts").append(el("a", { className: "acc", href: safeUrl(a.url), target: "_blank", rel: "noopener noreferrer" }, [
-    el("div", { className: "ico", textContent: a.icon }),
-    el("div", {}, [el("b", { textContent: a.platform }), el("small", { textContent: a.handle })]),
-    el("span", { className: "go", textContent: "เปิด" })
-  ]));
 });
 </script>
 </body>
