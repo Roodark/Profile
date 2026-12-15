@@ -64,6 +64,16 @@ body{
   filter:blur(14px);
   animation:spin 9s linear infinite;
 }
+.ring{
+  position:absolute;inset:8%;border-radius:50%;z-index:1;padding:5px;
+  background:conic-gradient(from 200deg,var(--violet),#e9d4ff,var(--violet),#5a12c4,var(--violet));
+  box-shadow:0 0 28px rgba(139,47,255,.8),0 0 60px rgba(139,47,255,.35);
+  animation:spin 8s linear infinite;
+}
+.ring::after{
+  content:"";position:absolute;inset:5px;border-radius:50%;
+  background:radial-gradient(circle,#2a0f55 0%,#0a0414 78%);
+}
 .sparks{position:absolute;inset:0;z-index:1;pointer-events:none}
 .spark{
   position:absolute;bottom:8%;border-radius:50%;
@@ -233,6 +243,7 @@ body{
   <section class="hero">
     <div class="avatar-wrap" id="stage">
       <div class="aura"></div>
+      <div class="ring"></div>
       <div class="sparks" id="sparks"></div>
       <div class="floor"></div>
       <div class="tilt" id="tilt">
